@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MetroCommons is Harborview's accessible community news and civic information portal covering local transit, housing, environment, public health, and neighborhood hearings.">
+  <title>MetroCommons — Harborview Community News &amp; Civic Portal</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge" aria-hidden="true">MC</span>
+        <span class="brand-text">
+          <span class="brand-title">MetroCommons</span>
+          <span class="brand-subtitle">Harborview Civic Portal</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <nav class="main-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#dispatches">Latest News</a>
+        <a href="#services">Hearings &amp; Services</a>
+        <a href="#newsletter">Newsletter</a>
+        <a href="#accessibility">Accessibility</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="alert-strip" role="region" aria-label="Current service notice">
+        <svg class="alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <p class="alert-text">
+          <strong>Service Notice:</strong> Harbor Tunnel overnight maintenance starts Friday at 11:00 PM; Route 14 shuttle buses remain step-free.
+        </p>
+      </div>
+
+      <h1 id="page-title">Harborview Community News &amp; Civic Information</h1>
+      <p class="hero-sub">
+        Trusted local reporting, accessible public notices, neighborhood hearings, and municipal services for all residents.
+      </p>
+    </section>
+
+    <section id="dispatches" class="dispatches-section" aria-labelledby="dispatches-heading">
+      <div class="section-header">
+        <h2 id="dispatches-heading">Browse Community Dispatches</h2>
+        <p class="section-lead">Search by keyword, filter by topic, or open any dispatch to read the full briefing.</p>
+      </div>
+
+      <div class="controls">
+        <form role="search" class="search-form" id="search-form">
+          <div class="search-field-group">
+            <label for="search-input" class="field-label">Search articles by keyword, topic, or neighborhood</label>
+            <div class="search-row">
+              <input
+                type="search"
+                id="search-input"
+                name="q"
+                placeholder="Example: Route 14, housing, clinic..."
+                autocomplete="off"
+              >
+              <button type="button" id="clear-btn" class="secondary-btn" aria-label="Clear search query">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="sort-field-group">
+            <label for="sort-select" class="field-label">Sort order</label>
+            <select id="sort-select" name="sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="title">Title (A to Z)</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="filter-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter articles by topic" id="filter-row">
+            <button type="button" class="pill" data-topic="all" aria-pressed="true">All Topics</button>
+            <button type="button" class="pill" data-topic="Transit" aria-pressed="false">Transit</button>
+            <button type="button" class="pill" data-topic="Housing" aria-pressed="false">Housing</button>
+            <button type="button" class="pill" data-topic="Environment" aria-pressed="false">Environment</button>
+            <button type="button" class="pill" data-topic="Health" aria-pressed="false">Health</button>
+            <button type="button" class="pill" data-topic="Culture" aria-pressed="false">Culture</button>
+          </div>
+
+          <button type="button" id="saved-filter-btn" class="saved-toggle-btn" aria-pressed="false">
+            Saved (<span id="saved-count">0</span>)
+          </button>
+        </div>
+
+        <p class="results-meta" id="results-status" role="status" aria-live="polite" aria-atomic="true">
+          Showing 8 of 8 articles
+        </p>
+      </div>
+
+      <ul class="card-grid" id="card-grid" aria-label="Community news articles"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <h3>No matching dispatches found</h3>
+        <p>Try broadening your search terms or clearing the active topic and saved filters.</p>
+        <button type="button" id="reset-filters-btn" class="primary-btn">Reset search and filters</button>
+      </div>
+    </section>
+
+    <section id="services" class="services-section" aria-labelledby="services-heading">
+      <div class="section-header">
+        <h2 id="services-heading">Upcoming Public Hearings &amp; Office Hours</h2>
+        <p class="section-lead">All municipal hearings provide step-free building access, live captioning, and remote audio participation.</p>
+      </div>
+
+      <div class="services-layout">
+        <div class="table-wrap">
+          <table class="hearings-table">
+            <caption>December 2026 Harborview public hearings and walk-in civic office hours</caption>
+            <thead>
+              <tr>
+                <th scope="col">Board or Office</th>
+                <th scope="col">Agenda Topic</th>
+                <th scope="col">Date &amp; Time</th>
+                <th scope="col">Location &amp; Access</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Transit Authority</th>
+                <td>Night Bus Route 14 24-Hour Expansion</td>
+                <td><time datetime="2026-12-16T18:00">Dec 16, 6:00 PM</time></td>
+                <td>City Hall Room 204 (Step-free + CART captions)</td>
+              </tr>
+              <tr>
+                <th scope="row">Planning Commission</th>
+                <td>Eastside Mixed-Income Zoning Update</td>
+                <td><time datetime="2026-12-18T17:30">Dec 18, 5:30 PM</time></td>
+                <td>Civic Annex &amp; Captioned Livestream</td>
+              </tr>
+              <tr>
+                <th scope="row">Public Health</th>
+                <td>Winter Vaccination Walk-In Clinic</td>
+                <td><time datetime="2026-12-20T09:00">Dec 20, 9:00 AM</time></td>
+                <td>Harborview Clinic (ASL navigator on site)</td>
+              </tr>
+              <tr>
+                <th scope="row">Disability Advisory</th>
+                <td>Sidewalk Curb Ramp Priority Map Review</td>
+                <td><time datetime="2026-12-22T16:00">Dec 22, 4:00 PM</time></td>
+                <td>Central Library Hall B &amp; Phone Bridge</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="services-aside" aria-label="Accommodation request information">
+          <h3>Request Accommodations</h3>
+          <p>
+            Need ASL interpretation, large-print packets, Braille agendas, or assistive listening devices for a city meeting?
+          </p>
+          <ul class="info-list">
+            <li>Submit requests at least 48 hours ahead via Civic Access Desk.</li>
+            <li>Voice &amp; Relay line: <a href="tel:+15550147110">555-014-7110</a> (711 Relay supported).</li>
+            <li>Email: <a href="mailto:access@metrocommons.example.org">access@metrocommons.example.org</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="newsletter" class="newsletter-section" aria-labelledby="newsletter-heading">
+      <div class="section-header">
+        <h2 id="newsletter-heading">Weekly Civic Digest Newsletter</h2>
+        <p class="section-lead">Receive one accessible plain-language summary every Monday morning.</p>
+      </div>
+
+      <form id="newsletter-form" class="newsletter-form" novalidate>
+        <div id="form-error-summary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="sub-name" class="field-label">Full name <span class="optional-tag">(optional)</span></label>
+            <input type="text" id="sub-name" name="name" autocomplete="name">
+          </div>
+
+          <div class="form-field">
+            <label for="sub-email" class="field-label">Email address <span class="required-tag">(required)</span></label>
+            <input
+              type="email"
+              id="sub-email"
+              name="email"
+              required
+              aria-required="true"
+              autocomplete="email"
+              aria-describedby="email-hint email-error"
+            >
+            <p id="email-hint" class="field-hint">Example: resident@example.org</p>
+            <p id="email-error" class="field-error" hidden></p>
+          </div>
+        </div>
+
+        <fieldset class="topic-fieldset" aria-describedby="topics-error">
+          <legend class="field-label">Topics to include <span class="required-tag">(select at least one)</span></legend>
+          <div class="checkbox-grid">
+            <label class="checkbox-label" for="topic-transit">
+              <input type="checkbox" id="topic-transit" name="topics" value="Transit" checked>
+              <span>Transit &amp; Mobility</span>
+            </label>
+            <label class="checkbox-label" for="topic-housing">
+              <input type="checkbox" id="topic-housing" name="topics" value="Housing" checked>
+              <span>Housing &amp; Zoning</span>
+            </label>
+            <label class="checkbox-label" for="topic-environment">
+              <input type="checkbox" id="topic-environment" name="topics" value="Environment">
+              <span>Parks &amp; Environment</span>
+            </label>
+            <label class="checkbox-label" for="topic-health">
+              <input type="checkbox" id="topic-health" name="topics" value="Health & Culture">
+              <span>Health &amp; Libraries</span>
+            </label>
+          </div>
+          <p id="topics-error" class="field-error" hidden></p>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Subscribe to Weekly Digest</button>
+        </div>
+
+        <div id="form-success" class="form-success" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
+    <section id="accessibility" class="a11y-section" aria-labelledby="a11y-heading">
+      <h2 id="a11y-heading">Portal Accessibility &amp; Keyboard Navigation</h2>
+      <p>
+        MetroCommons is designed to align with WCAG 2.1 Level AA practices: semantic landmarks, visible keyboard focus rings, high-contrast typography, descriptive alternative text, reduced-motion support, and responsive reflow down to 320 px width or 400% browser zoom.
+      </p>
+      <p>
+        <strong>Keyboard tips:</strong> Press <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> to move across links and controls, <kbd>Enter</kbd> or <kbd>Space</kbd> to activate buttons, and <kbd>Escape</kbd> to close open article dialogs or the mobile menu.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">MetroCommons — Harborview Community News &amp; Civic Portal</p>
+        <p class="footer-copy">© 2026 MetroCommons Civic Information Project. Published for public access.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="#dispatches">Browse Dispatches</a></li>
+          <li><a href="#services">Public Hearings Schedule</a></li>
+          <li><a href="#accessibility">Accessibility Statement</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="article-dialog" class="article-dialog" aria-labelledby="modal-title" aria-describedby="modal-meta">
+    <div class="modal-header">
+      <span id="modal-status-badge" class="status-badge"></span>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close article dialog">
+        Close <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <h2 id="modal-title" class="modal-title"></h2>
+    <p id="modal-meta" class="modal-meta"></p>
+    <img id="modal-image" class="modal-image" width="640" height="360" hidden alt="">
+    <div id="modal-body" class="modal-body"></div>
+    <div class="modal-footer">
+      <button type="button" id="modal-save-btn" class="secondary-btn" aria-pressed="false">Save article</button>
+      <button type="button" id="modal-done-btn" class="primary-btn">Done reading</button>
+    </div>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
